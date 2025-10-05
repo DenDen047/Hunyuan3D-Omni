@@ -39,7 +39,7 @@ It takes 10 GB VRAM for generation.
 
 
 | Model                      | Description                 | Date       | Size | Huggingface                                                                               |
-|----------------------------|-----------------------------|------------|------|-------------------------------------------------------------------------------------------| 
+|----------------------------|-----------------------------|------------|------|-------------------------------------------------------------------------------------------|
 | Hunyuan3D-Omni        | Image to Shape Model with multi-modal control       | 2025-09-25 | 3.3B | [Download](https://huggingface.co/tencent/Hunyuan3D-Omni/tree/main)         |
 
 
@@ -48,8 +48,11 @@ It takes 10 GB VRAM for generation.
 ### Requirements
 We test our model with Python 3.10.
 ```bash
-pip install torch==2.5.1 torchvision==0.20.1 torchaudio==2.5.1 --index-url https://download.pytorch.org/whl/cu124
-pip install -r requirements.txt
+uv python pin 3.10
+uv init
+source .venv/bin/activate
+uv pip install torch==2.5.1 torchvision==0.20.1 torchaudio==2.5.1 --index-url https://download.pytorch.org/whl/cu124
+uv pip install -r requirements.txt
 ```
 
 ## Usage
@@ -62,9 +65,9 @@ python3 inference.py --control_type <control_type> [--use_ema] [--flashvdm]
 ```
 The `control_type` parameter has four available options:
 
-`point`: Use point control type for inference.  
-`voxel`: Use voxel control type for inference.  
-`bbox`: Use bounding box control type for inference.  
+`point`: Use point control type for inference.
+`voxel`: Use voxel control type for inference.
+`bbox`: Use bounding box control type for inference.
 `pose`: Use pose control type for inference.
 
 The `--use_ema` flag enables the use of Exponential Moving Average (EMA) model for more stable inference.
@@ -73,7 +76,7 @@ The `--flashvdm` flag enables FlashVDM optimization for faster inference speed.
 
 Please choose the appropriate control_type based on your requirements. For example, if you want to use the `point` control type, you can run:
 ```bash
-python3 inference.py --control_type point 
+python3 inference.py --control_type point
 python3 inference.py --control_type point --use_ema
 python3 inference.py --control_type point --flashvdm
 ```
@@ -89,13 +92,13 @@ exploration.
 If you use this code in your research, please cite:
 ```bibtex
 @misc{hunyuan3d2025hunyuan3domni,
-      title={Hunyuan3D-Omni: A Unified Framework for Controllable Generation of 3D Assets}, 
+      title={Hunyuan3D-Omni: A Unified Framework for Controllable Generation of 3D Assets},
       author={Tencent Hunyuan3D Team},
       year={2025},
       eprint={2509.21245},
       archivePrefix={arXiv},
       primaryClass={cs.CV},
-      url={https://arxiv.org/abs/2509.21245}, 
+      url={https://arxiv.org/abs/2509.21245},
 }
 
 @misc{hunyuan3d2025hunyuan3d,

@@ -13,7 +13,7 @@ diffusers==0.30.0
 accelerate==1.1.1
 pytorch-lightning==1.9.5
 deepspeed==0.17.6
-timm==1.0.20
+timm
 torchdiffeq==0.2.5
 torchaudio==2.5.1+cu124
 

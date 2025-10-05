@@ -1,0 +1,21 @@
+{
+    "transport": {
+        "target": "hy3dshape.models.diffusion.transport.create_transport",
+        "params": {
+            "path_type": "Linear",
+            "prediction": "velocity",
+            "train_sample_type": "logit_normal",
+            "mean": 0,
+            "std": 1.0,
+            "shift_scale": 0.125
+        }
+    },
+    "sampler": {
+        "target": "hy3dshape.models.diffusion.transport.Sampler",
+        "params": {},
+        "ode_params": {
+            "sampling_method": "euler",
+            "num_steps": 50
+        }
+    }
+}
